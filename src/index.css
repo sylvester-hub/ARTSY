@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Vazirmatn", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Fredoka", "Vazirmatn", sans-serif;
+  --color-parchment: #F5E9C7;
+  --color-parchment-card: #DFD9B5;
+  --color-parchment-soft: #DDD1B4;
+  --color-parchment-footer: #D5C9A8;
+  --color-parchment-border: #9D9676;
+  --color-sage-capsule: #7D938B;
+  --color-olive-btn: #444D36;
+  --color-rose-locked: #D8C3B4;
+  --color-ink: #3E352B;
+  --color-ink-muted: #6C5F4E;
+  --color-navy-brand: #1E2C5E;
+}
+
+:root {
+  --cursor-brush: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M2.5 2.5 C4.8 2 7.2 3.3 8.2 5.4 L10.2 7.4 L7.4 10.2 L5.4 8.2 C3.3 7.2 2 4.8 2.5 2.5 Z' fill='%235B3A24' stroke='%23332216' stroke-width='1.2' stroke-linejoin='round'/%3E%3Cpath d='M7.4 10.2 L10.2 7.4 L12.3 9.5 L9.5 12.3 Z' fill='%23C6A268' stroke='%23332216' stroke-width='1.1' stroke-linejoin='round'/%3E%3Cpath d='M9.5 12.3 L12.3 9.5 L22.5 19.7 C23.3 20.5 23.3 21.7 22.5 22.5 C21.7 23.3 20.5 23.3 19.7 22.5 Z' fill='%238B5A38' stroke='%23332216' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E") 2 2, pointer;
+}
+
+@layer base {
+  html {
+    direction: rtl;
+    font-family: "Vazirmatn", system-ui, -apple-system, sans-serif;
+    background-color: #F5E9C7;
+    color: #3E352B;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: #F5E9C7;
+    color: #3E352B;
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button {
+    font-family: inherit;
+    cursor: var(--cursor-brush);
+  }
+}
+
+button:not(:disabled),
+a[href],
+[role="button"],
+[role="tab"],
+[role="radio"],
+[role="option"],
+select:not(:disabled),
+summary,
+.cursor-pointer {
+  cursor: var(--cursor-brush) !important;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.logo-multiply {
+  mix-blend-mode: multiply;
+}
+
+div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > header:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(2) > svg:nth-of-type(1) > path:nth-of-type(2) {
+  color: #2e5487;
+}
+
+/* Site-wide dynamic color harmonization overrides for cards, boxes, borders, and text */
+.bg-\[\#DFD9B5\], .bg-\[\#EAE0C1\], .bg-\[\#E5DAB9\], .bg-\[\#EAE0BE\], .bg-\[\#E3D7B4\], .bg-\[\#D9CEB2\], .bg-\[\#D6D4AD\], .bg-\[\#D6CCB0\] {
+  background-color: var(--ui-card-bg, #DFD9B5) !important;
+}
+
+.border-\[\#9D9676\], .border-\[\#C5B895\], .border-\[\#C3B693\], .border-\[\#B5A888\], .border-\[\#969873\], .border-\[\#8D8065\] {
+  border-color: var(--ui-card-border, #9D9676) !important;
+}
+
+.text-\[\#3E352B\], .text-\[\#1E2C5E\] {
+  color: var(--ui-text-color, #3E352B) !important;
+}
+
+.text-\[\#6C5F4E\], .text-\[\#4E4436\], .text-\[\#5F5241\], .text-\[\#6C5E4D\], .text-\[\#5E5242\], .text-\[\#7A6D59\] {
+  color: var(--ui-subtext, #6C5F4E) !important;
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+.animate-float {
+  animation: gentleFloat 3s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float {
+    animation: none;
+  }
+}

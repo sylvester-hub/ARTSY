@@ -1,0 +1,6 @@
+{
+  "name": "آرت‌زی | ARTSY",
+  "description": "پلتفرم تعاملی و آموزشی کشف داستان آثار هنری، آزمون‌های تاریخ هنر و بازی‌های خلاقانه نقاشی",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
